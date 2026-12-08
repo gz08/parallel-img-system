@@ -1,0 +1,87 @@
+{
+  "killed_pid": 7,
+  "killed_job": 2,
+  "killed_tile": 4,
+  "history": {
+    "attempts": [
+      {
+        "attempt_id": 9,
+        "dispatch_time_ms": 1795764690304,
+        "duration_ms": 40,
+        "end_time_ms": 1795764690344,
+        "note": "Worker PID 7 exited (SIGNAL_Killed)",
+        "status": "FAILED_WORKER_EXIT",
+        "worker_pid": 7,
+        "worker_slot": 0
+      },
+      {
+        "attempt_id": 13,
+        "dispatch_time_ms": 1795764690344,
+        "duration_ms": 551,
+        "end_time_ms": 1795764690895,
+        "note": "Committed to OSFS (550 ms)",
+        "status": "SUCCEEDED",
+        "worker_pid": 21,
+        "worker_slot": 0
+      }
+    ],
+    "events": [
+      {
+        "attempt_id": 9,
+        "detail": "Dispatched Job #2 Tile #4 (attempt 9) to PID 7",
+        "seq": 21,
+        "timestamp_ms": 1795764690304,
+        "type": "TILE_DISPATCHED",
+        "worker_pid": 7
+      },
+      {
+        "attempt_id": 9,
+        "detail": "Admin sent SIGKILL to worker PID 7",
+        "seq": 27,
+        "timestamp_ms": 1795764690343,
+        "type": "ADMIN_KILL_WORKER",
+        "worker_pid": 7
+      },
+      {
+        "attempt_id": 9,
+        "detail": "Worker PID 7 terminated (SIGNAL_Killed) while processing Job #2 Tile #4",
+        "seq": 28,
+        "timestamp_ms": 1795764690344,
+        "type": "WORKER_EXITED",
+        "worker_pid": 7
+      },
+      {
+        "attempt_id": 9,
+        "detail": "Re-queued affected Tile #4 of Job #2 at high priority (retry #1)",
+        "seq": 29,
+        "timestamp_ms": 1795764690344,
+        "type": "TILE_REQUEUED",
+        "worker_pid": 7
+      },
+      {
+        "attempt_id": 13,
+        "detail": "Dispatched Job #2 Tile #4 (attempt 13) to PID 21",
+        "seq": 31,
+        "timestamp_ms": 1795764690344,
+        "type": "TILE_DISPATCHED",
+        "worker_pid": 21
+      },
+      {
+        "attempt_id": 13,
+        "detail": "PID 21 committed Job #2 Tile #4 (8/24)",
+        "seq": 38,
+        "timestamp_ms": 1795764690895,
+        "type": "TILE_COMMITTED",
+        "worker_pid": 21
+      }
+    ],
+    "h": 64,
+    "job_id": 2,
+    "retry_count": 1,
+    "status": "COMPLETED",
+    "tile_id": 4,
+    "w": 64,
+    "x": 256,
+    "y": 0
+  }
+}

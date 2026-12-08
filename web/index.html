@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html data-motion="on" data-radius="sharp" data-type="software" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta content="software" name="page-type"/>
+<meta content="#0a0d14" name="theme-color"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect x='2' y='2' width='10' height='10' rx='1.5' fill='%235ab9fc'/%3E%3Crect x='14' y='2' width='10' height='10' rx='1.5' fill='none' stroke='%235ab9fc' stroke-width='2'/%3E%3Crect x='2' y='14' width='10' height='10' rx='1.5' fill='none' stroke='%238891a1' stroke-width='2'/%3E%3Crect x='14' y='14' width='10' height='10' rx='1.5' fill='%2322c55e'/%3E%3C/svg%3E" rel="icon" type="image/svg+xml"/>
+<title>ParallelImgOS · 图像处理</title>
+<link href="/style.css" rel="stylesheet"/>
+</head>
+<body>
+<a class="skip-link" data-i18n="skipToContent" href="#mainContent">跳到主内容</a>
+<header class="topbar">
+<div class="topbar-inner">
+<div class="brand">
+<div aria-hidden="true" class="brand-mark">
+<svg fill="none" height="26" viewbox="0 0 26 26" width="26">
+<rect fill="#5ab9fc" height="10" rx="1.5" width="10" x="2" y="2"></rect>
+<rect height="10" rx="1.5" stroke="#5ab9fc" stroke-width="1.6" width="10" x="14" y="2"></rect>
+<rect height="10" rx="1.5" stroke="#8891a1" stroke-width="1.6" width="10" x="2" y="14"></rect>
+<rect fill="#22c55e" fill-opacity="0.85" height="10" rx="1.5" width="10" x="14" y="14"></rect>
+</svg>
+</div>
+<div class="brand-text">
+<div class="brand-title-row">
+<h1 class="brand-title" translate="no">ParallelImgOS</h1>
+</div>
+</div>
+</div>
+<div class="topbar-actions">
+<div aria-label="Language switch" class="lang-switch" role="group">
+<span aria-hidden="true" class="lang-thumb" id="langThumb"></span>
+<button class="lang-btn active" data-lang="zh" type="button">中文</button>
+<button class="lang-btn" data-lang="en" type="button">EN</button>
+</div>
+<div class="auth-bar" id="authBar">
+<span class="badge hidden" id="userBadge"></span>
+<button class="btn btn-ghost btn-sm hidden" data-i18n="logout" id="logoutBtn" type="button">退出登录</button>
+</div>
+</div>
+</div>
+</header>
+<main id="mainContent">
+<section class="login-shell" id="loginView">
+<div class="login-grid">
+<section class="card login-card" data-enter="">
+<div class="card-head">
+<h2 data-i18n="loginTitle">登录</h2>
+</div>
+<form class="mt-md" id="loginForm">
+<div class="form-group">
+<label data-i18n="username" for="loginUser">用户名</label>
+<input autocomplete="username" id="loginUser" name="username" required="" spellcheck="false" type="text" value="alice"/>
+</div>
+<div class="form-group">
+<label data-i18n="password" for="loginPass">密码</label>
+<input autocomplete="current-password" id="loginPass" name="password" required="" spellcheck="false" type="password" value="alice123"/>
+</div>
+<div class="row gap mt-sm">
+<button class="btn btn-primary flex-1" data-i18n="signIn" id="loginBtn" type="submit">登录</button>
+<button class="btn btn-ghost" data-i18n="registerUser" id="registerBtn" type="button">注册</button>
+</div>
+</form>
+<div aria-live="polite" class="status-msg" id="loginMsg" role="status"></div>
+<details class="quick-logins"><summary data-i18n="quickAccounts">演示账号</summary>
+<div class="chip-row mt-xs">
+<button class="chip-btn" data-p="alice123" data-u="alice" type="button">
+<span class="chip-name">alice</span>
+<span class="chip-role" data-i18n="roleUser">普通用户</span>
+</button>
+<button class="chip-btn" data-p="bob123" data-u="bob" type="button">
+<span class="chip-name">bob</span>
+<span class="chip-role" data-i18n="roleUser">普通用户</span>
+</button>
+<button class="chip-btn" data-p="admin123" data-u="admin" type="button">
+<span class="chip-name">admin</span>
+<span class="chip-role" data-i18n="roleAdmin">管理员</span>
+</button>
+</div>
+</details>
+</section>
+</div>
+</section>
+<section class="app-wrap hidden" id="appView">
+<nav class="tabs" id="mainTabs" role="tablist">
+<button aria-controls="tab-workspace" aria-selected="true" class="tab active" data-i18n="tabWorkspace" data-tab="workspace" id="nav-workspace" role="tab" tabindex="0" type="button">图像处理</button>
+<button aria-controls="tab-scheduler" aria-selected="false" class="tab admin-only hidden" data-i18n="tabScheduler" data-tab="scheduler" id="nav-scheduler" role="tab" tabindex="-1" type="button">进程调度</button>
+<button aria-controls="tab-osfs" aria-selected="false" class="tab admin-only hidden" data-i18n="tabOsfs" data-tab="osfs" id="nav-osfs" role="tab" tabindex="-1" type="button">存储与实验</button>
+</nav>
+<section aria-labelledby="nav-workspace" class="tab-panel active" id="tab-workspace" role="tabpanel">
+<div class="grid-workspace">
+<div class="col gap">
+<div class="card">
+<div class="card-head">
+<h2 data-i18n="submitTitle">新建作业</h2>
+</div>
+<div class="form-group mt-sm">
+<label data-i18n="selectImageLabel" for="fileInput">图片</label>
+<label class="dropzone" for="fileInput" id="fileDropzone">
+<input accept="image/*" class="sr-only" id="fileInput" name="fileInput" type="file"/>
+<span aria-hidden="true" class="dropzone-icon">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="18">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+<polyline points="17 8 12 3 7 8"></polyline>
+<line x1="12" x2="12" y1="3" y2="15"></line>
+</svg>
+</span>
+<span class="dropzone-text">
+<strong data-i18n="dropzoneClick">选择图片或拖入此处</strong>
+<span class="muted small" data-i18n="noFileSelected" id="sampleInfo">未选择图片</span>
+</span>
+</label>
+<div class="row gap mt-xs">
+<button class="btn btn-ghost btn-sm flex-1" data-i18n="genSampleBtn" id="genSampleBtn" type="button">使用示例图片</button>
+</div>
+</div>
+<div class="grid-2">
+<div class="form-group">
+<label data-i18n="opLabel" for="opSelect">处理操作</label>
+<select autocomplete="off" id="opSelect" name="opSelect">
+<option value="grayscale">灰度化</option>
+<option value="invert">反色</option>
+<option value="gaussian_blur">高斯模糊</option>
+<option value="box_blur">均值模糊</option>
+<option value="sharpen">锐化</option>
+<option value="sobel_edge">边缘检测</option>
+<option value="sepia">复古色</option>
+<option value="brightness_contrast">亮度与对比度</option>
+</select>
+</div>
+<div class="form-group">
+<label data-i18n="prioLabel" for="prioSelect">优先级</label>
+<select autocomplete="off" id="prioSelect" name="prioSelect">
+<option value="normal">普通</option>
+<option value="high">高</option>
+</select>
+</div>
+</div>
+<details class="advanced-settings"><summary data-i18n="advancedSettings">高级设置</summary><div class="grid-2">
+<div class="form-group">
+<label data-i18n="tileSizeLabel" for="tileSizeSelect">图块大小 (px)</label>
+<select autocomplete="off" id="tileSizeSelect" name="tileSizeSelect">
+<option value="32">32 × 32</option>
+<option selected="" value="64">64 × 64</option>
+<option value="96">96 × 96</option>
+<option value="128">128 × 128</option>
+</select>
+</div>
+<div class="form-group">
+<label data-i18n="delayLabel" for="delayInput">演示延时 (ms/块)</label>
+<input autocomplete="off" id="delayInput" max="5000" min="0" name="delayInput" type="number" value="350"/>
+</div>
+</div></details>
+<button class="btn btn-primary full-w" data-i18n="submitBtn" id="submitJobBtn" type="button">提交作业</button>
+<div aria-live="polite" class="status-msg small mt-xs" id="submitStatus" role="status"></div>
+</div><div class="card jobs-card">
+<div class="row between">
+<h2 data-i18n="jobsListTitle">作业</h2>
+<button class="btn btn-ghost btn-sm" data-i18n="refresh" id="refreshJobsBtn" type="button">刷新</button>
+</div>
+<div class="jobs-list" id="jobsList"></div>
+</div>
+</div>
+<div class="col gap">
+<div class="card">
+<div class="row between wrap gap">
+<div class="min-w-0">
+<h2 data-i18n="canvasDefaultTitle" id="canvasTitle">处理结果</h2>
+<div class="muted small mono" data-i18n="canvasDefaultMeta" id="canvasMeta"></div>
+</div>
+<div class="row gap wrap">
+<div aria-label="Canvas view mode" class="view-toggle" role="group">
+<button class="vt-btn active" data-i18n="viewProcessed" data-mode="tiles" id="modeTileBtn" type="button">处理结果</button>
+<button class="vt-btn" data-i18n="viewInput" data-mode="input" id="modeInputBtn" type="button">原图</button>
+</div>
+<button class="btn btn-danger btn-sm hidden" data-i18n="cancelJob" id="cancelJobBtn" type="button">取消作业</button><a class="btn btn-primary btn-sm hidden" data-i18n="downloadPng" download="" id="downloadResultLink">下载图片</a>
+</div>
+</div>
+<div class="legend-bar row between wrap gap mt-sm">
+<div class="legend row wrap gap">
+<span class="leg"><i class="dot dot-pending"></i><span data-i18n="legPending">等待</span></span>
+<span class="leg"><i class="dot dot-running"></i><span data-i18n="legRunning">运行</span></span>
+<span class="leg"><i class="dot dot-done"></i><span data-i18n="legDone">完成</span></span>
+<span class="leg"><i class="dot dot-retry"></i><span data-i18n="legRetry">重试</span></span>
+</div>
+<div class="muted small mono" id="tileHoverReadout"></div>
+</div>
+<div class="canvas-stage mt-sm">
+<canvas aria-label="图块处理状态" height="400" id="tileCanvas" role="img" width="640"></canvas><div class="canvas-empty" data-i18n="canvasEmpty" id="canvasEmpty">提交图片后查看结果</div>
+</div>
+</div>
+<details class="card history-card" id="tileHistory">
+<summary class="card-head">
+<h2 data-i18n="tileHistDefaultTitle" id="tileHistTitle">执行历史</h2>
+<span class="badge hidden" id="tileHistBadge"></span>
+</summary><div class="tile-picker row gap mt-sm"><label data-i18n="tileSelectLabel" for="tileSelect">图块</label><select aria-label="选择图块" id="tileSelect" name="tile"><option value="">—</option></select></div>
+<div class="muted mt-xs" data-i18n="tileHistDefaultBody" id="tileHistBody">选择图块查看记录</div>
+</details>
+</div>
+</div>
+</section>
+<section aria-labelledby="nav-scheduler" class="tab-panel" id="tab-scheduler" role="tabpanel">
+<div class="grid-2">
+<div class="card">
+<div class="row between wrap gap">
+<h2 data-i18n="schedControlTitle">调度设置</h2>
+<span class="badge badge-normal mono" id="schedNowBadge"></span>
+</div>
+<div class="grid-2 mt-sm">
+<div class="form-group">
+<label data-i18n="curPolicyLabel" for="policySelect">当前调度策略</label>
+<div class="input-action">
+<select autocomplete="off" id="policySelect" name="policySelect">
+<option value="priority_fifo">Priority FIFO (高优优先)</option>
+<option value="fcfs">FCFS (先来先服务)</option>
+<option value="sjf">SJF (最少剩余图块优先)</option>
+<option value="aging_priority">Aging Priority (防饥饿老化)</option>
+</select>
+<button class="btn btn-primary btn-sm" data-i18n="applyBtn" id="applyPolicyBtn" type="button">应用</button>
+</div>
+</div>
+<div class="form-group">
+<label data-i18n="globalDelayLabel" for="globalDelayInput">默认延时 (ms)</label>
+<div class="input-action">
+<input autocomplete="off" id="globalDelayInput" max="5000" min="0" name="globalDelayInput" type="number" value="350"/>
+<button class="btn btn-ghost btn-sm" data-i18n="updateBtn" id="applyDelayBtn" type="button">更新</button>
+</div>
+</div>
+</div>
+<div class="section-subhead mt-sm">
+<h3 data-i18n="workerPoolTitle">工作进程</h3>
+</div>
+<div class="tbl-scroll">
+<table class="tbl">
+<thead>
+<tr>
+<th data-i18n="thSlot">槽位</th>
+<th data-i18n="thPid">PID</th>
+<th data-i18n="thState">状态</th>
+<th data-i18n="thCurrentTask">当前任务</th>
+<th data-i18n="thDoneCount">已完成块</th>
+<th data-i18n="thAction">操作</th>
+</tr>
+</thead>
+<tbody id="workersTbody"></tbody>
+</table>
+</div>
+</div>
+<div class="card">
+<h2 data-i18n="readyQueuesTitle">就绪队列</h2>
+<div class="queue-box mt-sm">
+<div class="q-title high">
+<span data-i18n="highQueueTitle">高优先级</span>
+<span class="badge badge-high mono" id="hqCount">0</span>
+</div>
+<div class="q-chips" id="highQueueList"></div>
+</div>
+<div class="queue-box mt-sm">
+<div class="q-title normal">
+<span data-i18n="normalQueueTitle">普通优先级</span>
+<span class="badge badge-normal mono" id="nqCount">0</span>
+</div>
+<div class="q-chips" id="normalQueueList"></div>
+</div>
+</div>
+</div>
+<div class="card mt-md">
+<div class="row between wrap gap">
+<h2 data-i18n="ganttTitle">进程时间线</h2>
+<div class="legend row wrap gap">
+<span class="leg"><i class="dot" style="background:#f59e0b"></i><span data-i18n="legHigh">High 优先级</span></span>
+<span class="leg"><i class="dot" style="background:#38bdf8"></i><span data-i18n="legNormal">Normal 优先级</span></span>
+<span class="leg"><i class="dot" style="background:#ef4444"></i><span data-i18n="legFault">SIGKILL 故障中断</span></span>
+</div>
+</div>
+<div class="canvas-stage mt-sm">
+<div id="timelineTooltip" class="timeline-tooltip" role="tooltip" hidden></div>
+<canvas aria-label="工作进程时间线" height="240" id="timelineCanvas" role="img" width="1180"></canvas>
+</div>
+</div>
+<div class="card mt-md">
+<div class="row between wrap gap">
+<h2 data-i18n="eventsTitle">调度事件</h2>
+<div aria-label="Filter events" class="view-toggle" role="group">
+<button class="ev-filter-btn active" data-filter="all" data-i18n="evAll" type="button">全部</button>
+<button class="ev-filter-btn" data-filter="fault" data-i18n="evFault" type="button">故障与重派</button>
+<button class="ev-filter-btn" data-filter="dispatch" data-i18n="evDispatch" type="button">派发与提交</button>
+</div>
+</div>
+<div class="events-wrap mt-sm">
+<table class="tbl">
+<thead>
+<tr>
+<th>#</th>
+<th data-i18n="thTime">时间</th>
+<th data-i18n="thEventType">事件类型</th>
+<th>Job</th>
+<th>Tile</th>
+<th>Attempt</th>
+<th>PID</th>
+<th data-i18n="thDetail">详情</th>
+</tr>
+</thead>
+<tbody id="eventsTbody"></tbody>
+</table>
+</div>
+</div>
+</section>
+<section aria-labelledby="nav-osfs" class="tab-panel" id="tab-osfs" role="tabpanel">
+<div class="grid-2">
+<div class="card">
+<div class="row between wrap gap">
+<h2 data-i18n="osfsTitle">文件系统</h2>
+<button class="btn btn-ghost btn-sm" data-i18n="refresh" id="refreshFsBtn" type="button">刷新</button>
+</div>
+<div class="stats-grid mt-sm" id="fsStatsGrid"></div>
+<div class="row gap mt-sm">
+<input aria-label="目录路径" autocomplete="off" class="mono" id="fsPathInput" name="fsPathInput" spellcheck="false" type="text" value="/"/>
+<button class="btn btn-primary btn-sm" data-i18n="fsGoBtn" id="fsGoBtn" type="button">进入目录</button>
+<button class="btn btn-ghost btn-sm" data-i18n="fsUpBtn" id="fsUpBtn" type="button">上级</button>
+</div>
+<div class="tbl-scroll mt-sm">
+<table class="tbl">
+<thead>
+<tr>
+<th data-i18n="thFsName">名称</th>
+<th>Inode</th>
+<th data-i18n="thFsType">类型</th>
+<th data-i18n="thFsSize">大小 (B)</th>
+<th data-i18n="thFsBlocks">占用块</th>
+</tr>
+</thead>
+<tbody id="fsListTbody"></tbody>
+</table>
+</div>
+<pre class="code-box mt-sm" data-i18n="fsCatDefault" id="fsCatPreview">选择文件预览</pre>
+</div>
+<div class="col gap">
+<div class="card">
+<div class="row between wrap gap">
+<h2 data-i18n="extCacheTitle">LRU 缓存</h2>
+<button class="btn btn-primary btn-sm" data-i18n="runCacheBenchBtn" id="runCacheBenchBtn" type="button">比较容量</button>
+</div>
+<div class="row gap wrap mt-sm">
+<label class="small muted" data-i18n="cacheCapLabel" for="cacheCapInput">缓存容量 (块)</label>
+<input autocomplete="off" class="mono" id="cacheCapInput" max="4096" min="0" name="cacheCapInput" style="width:96px" type="number" value="256"/>
+<button class="btn btn-ghost btn-sm" data-i18n="setBtn" id="applyCacheCapBtn" type="button">设置</button>
+</div>
+<div class="canvas-stage mt-sm">
+<canvas aria-label="缓存容量与命中率" height="200" id="cacheBenchCanvas" role="img" width="540"></canvas>
+</div>
+<div class="mt-sm" id="cacheBenchTable"></div>
+</div>
+<div class="card">
+<div class="row between wrap gap">
+<h2 data-i18n="extBackupTitle">磁盘备份</h2>
+<button class="btn btn-primary btn-sm" data-i18n="createBackupBtn" id="createBackupBtn" type="button">创建备份</button>
+</div>
+<div aria-live="polite" class="status-msg small mt-xs" id="backupStatus" role="status"></div>
+<div class="tbl-scroll mt-sm">
+<table class="tbl">
+<thead>
+<tr>
+<th data-i18n="thBackupName">备份文件名</th>
+<th data-i18n="thBackupSize">大小</th>
+<th data-i18n="thAction">操作</th>
+</tr>
+</thead>
+<tbody id="backupsTbody"></tbody>
+</table>
+</div>
+</div>
+<div class="card">
+<div class="row between wrap gap">
+<h2 data-i18n="extPolicyTitle">调度策略实测</h2>
+<button class="btn btn-primary btn-sm" data-i18n="runPolicyBenchBtn" id="runPolicyBenchBtn" type="button">运行实验</button>
+</div>
+<div class="canvas-stage mt-sm">
+<canvas aria-label="调度策略实测结果" height="200" id="policyBenchCanvas" role="img" width="540"></canvas>
+</div>
+<div aria-live="polite" class="status-msg" id="policyBenchStatus" role="status"></div><div class="mt-sm" id="policyBenchTable"></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+</main>
+<div aria-live="polite" class="toast-root" id="toastRoot"></div>
+<script src="/app.js"></script>
+</body>
+</html>

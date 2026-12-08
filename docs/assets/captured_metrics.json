@@ -1,0 +1,409 @@
+{
+  "killed_pid": 7,
+  "killed_job": 1,
+  "killed_tile": 0,
+  "tile_history": {
+    "attempts": [
+      {
+        "attempt_id": 1,
+        "dispatch_time_ms": 1795764641538,
+        "duration_ms": 501,
+        "end_time_ms": 1795764642039,
+        "note": "Committed to OSFS (501 ms)",
+        "status": "SUCCEEDED",
+        "worker_pid": 7,
+        "worker_slot": 0
+      }
+    ],
+    "events": [
+      {
+        "attempt_id": 0,
+        "detail": "User 'alice' submitted Job #1 (384x256, op=gaussian_blur, tiles=24, prio=normal)",
+        "seq": 5,
+        "timestamp_ms": 1795764641538,
+        "type": "JOB_SUBMITTED",
+        "worker_pid": 0
+      },
+      {
+        "attempt_id": 1,
+        "detail": "Dispatched Job #1 Tile #0 (attempt 1) to PID 7",
+        "seq": 6,
+        "timestamp_ms": 1795764641538,
+        "type": "TILE_DISPATCHED",
+        "worker_pid": 7
+      },
+      {
+        "attempt_id": 1,
+        "detail": "PID 7 committed Job #1 Tile #0 (1/24)",
+        "seq": 11,
+        "timestamp_ms": 1795764642039,
+        "type": "TILE_COMMITTED",
+        "worker_pid": 7
+      },
+      {
+        "attempt_id": 0,
+        "detail": "Job #1 stitched and saved (24 tiles, 5433 ms)",
+        "seq": 109,
+        "timestamp_ms": 1795764646972,
+        "type": "JOB_COMPLETED",
+        "worker_pid": 0
+      }
+    ],
+    "h": 64,
+    "job_id": 1,
+    "retry_count": 0,
+    "status": "COMPLETED",
+    "tile_id": 0,
+    "w": 64,
+    "x": 0,
+    "y": 0
+  },
+  "cache_benchmark": {
+    "points": [
+      {
+        "capacity_blocks": 4,
+        "evictions": 1698,
+        "hit_rate": 0.651586,
+        "hits": 3183,
+        "misses": 1702,
+        "writebacks": 898
+      },
+      {
+        "capacity_blocks": 8,
+        "evictions": 971,
+        "hit_rate": 0.799591,
+        "hits": 3906,
+        "misses": 979,
+        "writebacks": 483
+      },
+      {
+        "capacity_blocks": 16,
+        "evictions": 405,
+        "hit_rate": 0.913818,
+        "hits": 4464,
+        "misses": 421,
+        "writebacks": 235
+      },
+      {
+        "capacity_blocks": 32,
+        "evictions": 351,
+        "hit_rate": 0.921597,
+        "hits": 4502,
+        "misses": 383,
+        "writebacks": 221
+      },
+      {
+        "capacity_blocks": 64,
+        "evictions": 318,
+        "hit_rate": 0.921801,
+        "hits": 4503,
+        "misses": 382,
+        "writebacks": 220
+      },
+      {
+        "capacity_blocks": 128,
+        "evictions": 90,
+        "hit_rate": 0.955374,
+        "hits": 4667,
+        "misses": 218,
+        "writebacks": 206
+      },
+      {
+        "capacity_blocks": 256,
+        "evictions": 0,
+        "hit_rate": 0.95783,
+        "hits": 4679,
+        "misses": 206,
+        "writebacks": 206
+      },
+      {
+        "capacity_blocks": 512,
+        "evictions": 0,
+        "hit_rate": 0.95783,
+        "hits": 4679,
+        "misses": 206,
+        "writebacks": 206
+      }
+    ],
+    "trace_length": 4885
+  },
+  "policy_benchmark": {
+    "results": [
+      {
+        "high_avg_turnaround_ms": 70,
+        "high_avg_wait_ms": 30.7143,
+        "makespan_ms": 275,
+        "normal_avg_turnaround_ms": 232.5,
+        "normal_avg_wait_ms": 129.643,
+        "policy": "priority_fifo",
+        "total_tiles": 42
+      },
+      {
+        "high_avg_turnaround_ms": 195,
+        "high_avg_wait_ms": 148.571,
+        "makespan_ms": 275,
+        "normal_avg_turnaround_ms": 132.5,
+        "normal_avg_wait_ms": 70.7143,
+        "policy": "fcfs",
+        "total_tiles": 42
+      },
+      {
+        "high_avg_turnaround_ms": 95,
+        "high_avg_wait_ms": 52.1429,
+        "makespan_ms": 275,
+        "normal_avg_turnaround_ms": 207.5,
+        "normal_avg_wait_ms": 118.929,
+        "policy": "sjf",
+        "total_tiles": 42
+      },
+      {
+        "high_avg_turnaround_ms": 132.5,
+        "high_avg_wait_ms": 95,
+        "makespan_ms": 275,
+        "normal_avg_turnaround_ms": 182.5,
+        "normal_avg_wait_ms": 97.5,
+        "policy": "aging_priority",
+        "total_tiles": 42
+      }
+    ]
+  },
+  "backup": {
+    "crc32": 586648099,
+    "created_ms": 1795764647079,
+    "disk_bytes": 67108864,
+    "name": "backup_1795764647077.osbk"
+  },
+  "events_sample": [
+    {
+      "attempt_id": 0,
+      "detail": "Job #1 stitched and saved (24 tiles, 5433 ms)",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 109,
+      "tile_id": 0,
+      "timestamp_ms": 1795764646972,
+      "type": "JOB_COMPLETED",
+      "worker_pid": 0
+    },
+    {
+      "attempt_id": 49,
+      "detail": "PID 21 committed Job #1 Tile #23 (24/24)",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 108,
+      "tile_id": 23,
+      "timestamp_ms": 1795764646963,
+      "type": "TILE_COMMITTED",
+      "worker_pid": 21
+    },
+    {
+      "attempt_id": 48,
+      "detail": "PID 10 committed Job #1 Tile #22 (23/24)",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 107,
+      "tile_id": 22,
+      "timestamp_ms": 1795764646948,
+      "type": "TILE_COMMITTED",
+      "worker_pid": 10
+    },
+    {
+      "attempt_id": 47,
+      "detail": "PID 9 committed Job #1 Tile #21 (22/24)",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 106,
+      "tile_id": 21,
+      "timestamp_ms": 1795764646948,
+      "type": "TILE_COMMITTED",
+      "worker_pid": 9
+    },
+    {
+      "attempt_id": 46,
+      "detail": "PID 8 committed Job #1 Tile #20 (21/24)",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 105,
+      "tile_id": 20,
+      "timestamp_ms": 1795764646948,
+      "type": "TILE_COMMITTED",
+      "worker_pid": 8
+    },
+    {
+      "attempt_id": 49,
+      "detail": "Dispatched Job #1 Tile #23 (attempt 49) to PID 21",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 104,
+      "tile_id": 23,
+      "timestamp_ms": 1795764646463,
+      "type": "TILE_DISPATCHED",
+      "worker_pid": 21
+    },
+    {
+      "attempt_id": 45,
+      "detail": "PID 21 committed Job #1 Tile #19 (20/24)",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 103,
+      "tile_id": 19,
+      "timestamp_ms": 1795764646463,
+      "type": "TILE_COMMITTED",
+      "worker_pid": 21
+    },
+    {
+      "attempt_id": 48,
+      "detail": "Dispatched Job #1 Tile #22 (attempt 48) to PID 10",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 102,
+      "tile_id": 22,
+      "timestamp_ms": 1795764646448,
+      "type": "TILE_DISPATCHED",
+      "worker_pid": 10
+    },
+    {
+      "attempt_id": 47,
+      "detail": "Dispatched Job #1 Tile #21 (attempt 47) to PID 9",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 101,
+      "tile_id": 21,
+      "timestamp_ms": 1795764646448,
+      "type": "TILE_DISPATCHED",
+      "worker_pid": 9
+    },
+    {
+      "attempt_id": 44,
+      "detail": "PID 10 committed Job #1 Tile #18 (19/24)",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 100,
+      "tile_id": 18,
+      "timestamp_ms": 1795764646448,
+      "type": "TILE_COMMITTED",
+      "worker_pid": 10
+    },
+    {
+      "attempt_id": 43,
+      "detail": "PID 9 committed Job #1 Tile #17 (18/24)",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 99,
+      "tile_id": 17,
+      "timestamp_ms": 1795764646448,
+      "type": "TILE_COMMITTED",
+      "worker_pid": 9
+    },
+    {
+      "attempt_id": 46,
+      "detail": "Dispatched Job #1 Tile #20 (attempt 46) to PID 8",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 98,
+      "tile_id": 20,
+      "timestamp_ms": 1795764646447,
+      "type": "TILE_DISPATCHED",
+      "worker_pid": 8
+    },
+    {
+      "attempt_id": 42,
+      "detail": "PID 8 committed Job #1 Tile #16 (17/24)",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 97,
+      "tile_id": 16,
+      "timestamp_ms": 1795764646447,
+      "type": "TILE_COMMITTED",
+      "worker_pid": 8
+    },
+    {
+      "attempt_id": 45,
+      "detail": "Dispatched Job #1 Tile #19 (attempt 45) to PID 21",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 96,
+      "tile_id": 19,
+      "timestamp_ms": 1795764645962,
+      "type": "TILE_DISPATCHED",
+      "worker_pid": 21
+    },
+    {
+      "attempt_id": 41,
+      "detail": "PID 21 committed Job #1 Tile #15 (16/24)",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 95,
+      "tile_id": 15,
+      "timestamp_ms": 1795764645962,
+      "type": "TILE_COMMITTED",
+      "worker_pid": 21
+    },
+    {
+      "attempt_id": 44,
+      "detail": "Dispatched Job #1 Tile #18 (attempt 44) to PID 10",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 94,
+      "tile_id": 18,
+      "timestamp_ms": 1795764645947,
+      "type": "TILE_DISPATCHED",
+      "worker_pid": 10
+    },
+    {
+      "attempt_id": 43,
+      "detail": "Dispatched Job #1 Tile #17 (attempt 43) to PID 9",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 93,
+      "tile_id": 17,
+      "timestamp_ms": 1795764645947,
+      "type": "TILE_DISPATCHED",
+      "worker_pid": 9
+    },
+    {
+      "attempt_id": 40,
+      "detail": "PID 10 committed Job #1 Tile #14 (15/24)",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 92,
+      "tile_id": 14,
+      "timestamp_ms": 1795764645947,
+      "type": "TILE_COMMITTED",
+      "worker_pid": 10
+    },
+    {
+      "attempt_id": 39,
+      "detail": "PID 9 committed Job #1 Tile #13 (14/24)",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 91,
+      "tile_id": 13,
+      "timestamp_ms": 1795764645947,
+      "type": "TILE_COMMITTED",
+      "worker_pid": 9
+    },
+    {
+      "attempt_id": 42,
+      "detail": "Dispatched Job #1 Tile #16 (attempt 42) to PID 8",
+      "job_id": 1,
+      "priority": "normal",
+      "seq": 90,
+      "tile_id": 16,
+      "timestamp_ms": 1795764645947,
+      "type": "TILE_DISPATCHED",
+      "worker_pid": 8
+    }
+  ],
+  "fs_final": {
+    "cache_capacity": 256,
+    "cache_hit_rate": 0.95783,
+    "cache_hits": 4679,
+    "cache_misses": 206,
+    "cache_used": 206,
+    "free_blocks": 16054,
+    "free_inodes": 4031,
+    "total_blocks": 16384,
+    "total_inodes": 4096
+  }
+}

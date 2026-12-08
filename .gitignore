@@ -1,0 +1,11 @@
+/build/
+/build-local/
+/build-windows/
+/dist/
+/output/
+/data/
+__pycache__/
+*.pyc
+*.bak
+.env
+.env.*

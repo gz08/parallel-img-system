@@ -1,0 +1,14 @@
+name: parallel-img-os
+services:
+  server:
+    build: .
+    image: parallel-img-os:latest
+    init: true
+    ports:
+      - "8080:8080"
+      - "9090:9090"
+    volumes:
+      - osfs-data:/app/data
+    stop_grace_period: 30s
+volumes:
+  osfs-data:
